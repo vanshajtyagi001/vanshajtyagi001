@@ -72,12 +72,6 @@ Also: LightGBM, SHAP, Pandas, NumPy, BioBERT, Llama-3.3-70B (Groq API), CUDA, Op
 - 📝 **Co-authored LENS**, presented at the 3rd Global AI Summit 2026, Bennett University
 - 🧩 **1000+ DSA problems** solved in C++ and Python across LeetCode, GeeksforGeeks and Codeforces
 
-## 📊 GitHub stats
-
-<p align="center">
-  <img height="160" src="https://github-readme-stats.vercel.app/api?username=vanshajtyagi001&show_icons=true&theme=tokyonight&hide_border=true" />
-</p>
-
 ## 📫 Let's talk
 
 If you're building something where models have to be trustworthy, I'd like to hear about it.
