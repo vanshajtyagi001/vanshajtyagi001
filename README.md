@@ -67,7 +67,6 @@ Also: LightGBM, SHAP, Pandas, NumPy, BioBERT, Llama-3.3-70B (Groq API), CUDA, Op
 ## 🏆 Along the way
 
 - 🥉 **Finalist (Top 3)**, team CodeWiz, coding competition by Knuth Programming Hub, JIIT Noida (Nov 2024)
-- 🏗️ **Razorpay AI Buildathon**, built FraudSentinel for the AI Risk Manager track
 - ⚡ Sped up an image-preprocessing pipeline **18.5x** with OpenMP across 96 CPU threads on a supercomputer
 
 ## 📊 GitHub stats
