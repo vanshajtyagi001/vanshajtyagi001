@@ -1,51 +1,90 @@
-<h1 align="center">Hi, I'm Vanshaj 👋</h1>
+<h1 align="center">Vanshaj Tyagi</h1>
 
 <p align="center">
   <i>ML systems that explain themselves: GNNs from scratch, grounded LLMs, fraud triage that never auto-blocks.</i>
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/B.Tech_CSE-JIIT_Noida_'27-1f6feb?style=flat" />
+  <img src="https://img.shields.io/badge/B.Tech_CSE-JIIT_Noida_2027-1f6feb?style=flat" />
   <img src="https://img.shields.io/badge/Presented-3rd_Global_AI_Summit_2026-8957e5?style=flat" />
-  <img src="https://img.shields.io/badge/Open_to-ML_%26_SWE_roles_2027-2ea043?style=flat" />
+  <img src="https://img.shields.io/badge/Open_to-ML_and_SWE_roles-2ea043?style=flat" />
 </p>
 
 ---
 
+## About
+
 ```python
 class Vanshaj:
-    studying   = "B.Tech CSE @ JIIT Noida (2023 - 2027)"
-    builds     = ["GNNs written from scratch", "Graph-RAG over clinical notes", "fraud triage with a human in the loop", "a webcam waste classifier, end to end"]
-    habit      = "read the failures, not just the score"
-    languages  = ["Python", "C++", "JavaScript", "SQL"]
-    published  = "Co-authored LENS, presented at the 3rd Global AI Summit 2026 (Bennett University)"
-    solved     = "1000+ DSA problems"
-    looking_for = "ML engineering / software roles and internships"
+    studying    = "B.Tech CSE at JIIT Noida (2023 - 2027)"
+    builds      = ["GNNs written from scratch",
+                   "Graph-RAG and federated GraphRAG for clinical data",
+                   "fraud triage with a human in the loop",
+                   "end-to-end computer vision apps"]
+    habit       = "read the failures, not just the score"
+    languages   = ["Python", "C++", "JavaScript", "SQL"]
+    looking_for = "ML engineering and software roles, graduating 2027"
 ```
 
-## 🔭 What I've built
+---
 
-| Project | What it does | Numbers worth knowing |
-|---|---|---|
-| 🩺 [**Diagnostic Odyssey**](https://github.com/vanshajtyagi001/Diagnostic-Odyssey-MIMIC) | Graph-RAG over clinical notes: extracts entities into a Neo4j graph and grounds Llama-3.3-70B reports with live PubMed retrieval, behind a FastAPI backend | 2.64M MIMIC-IV notes → 1.1M entities; grounding score 0.46 vs 0.28 for an unconstrained LLM baseline |
-| 🛡️ [**FraudSentinel**](https://github.com/vanshajtyagi001/FraudSentinel) | Three-tier payment-fraud triage (FLAG / ESCALATE / PASS) with a class-weighted LightGBM model, cost-weighted thresholds and SHAP explanations | 88.7% of fraud captured on a 118K-transaction held-out set; PR-AUC 0.3172 (9x the random baseline); never auto-blocks |
-| 🧠 [**LENS**](https://github.com/vanshajtyagi001/LENS-project) | Graph neural network, written from scratch in PyTorch, that classifies language-experience groups from fMRI connectivity, with contrastive pre-training and fine-tuning | 77.22% accuracy in 10-fold cross-validation on 92 subjects; presented at the 3rd Global AI Summit 2026 |
-| ♻️ [**Smart Waste Segregation**](https://github.com/vanshajtyagi001/SmartWasteSegregation) | Full-stack app that classifies waste from a live webcam: a custom 3-layer PyTorch CNN trained on a 2,000-image TrashNet subset, served through a Node/Express backend and a React frontend, with scan analytics stored in MongoDB | Train-validation gap cut from 26% to 9%; image preprocessing sped up 18.5x with OpenMP across 96 CPU threads on a supercomputer |
+## Selected Work
+
+### [Clinical Aegis](https://github.com/vanshajtyagi001/Clinical_Aegis)
+Privacy-preserving federated GraphRAG that catches drug-disease contraindications across hospital silos without centralizing patient records.
+
+- **How it works:** BioBERT entity extraction, a Neo4j graph per silo, GraphSAGE trained locally with differential privacy, FedAvg aggregation, and Groq-backed report synthesis. Five simulated hospital silos built from MIMIC-IV-Ext-DiReCT and eICU data (999 patients).
+- **Result:** on 50 multi-morbid cases (160 cross-silo contraindications), **100% recall (160/160) at 96.8% precision**, against 41.2% recall for an un-grounded LLM.
+- **Stack:** Python, PyTorch Geometric, Neo4j, BioBERT, FastAPI, Streamlit.
+
+### [Diagnostic Odyssey](https://github.com/vanshajtyagi001/Diagnostic-Odyssey-MIMIC)
+Graph-RAG over clinical notes: entities go into a Neo4j graph, and Llama-3.3-70B reports are grounded with live PubMed retrieval.
+
+- **How it works:** 2.64M MIMIC-IV notes processed into 1.1M entities, served through a FastAPI backend. Built in a team of three.
+- **Result:** **grounding score 0.46 vs 0.28** for an unconstrained LLM baseline, across 4 prompting frameworks and 10 unseen cases.
+- **Stack:** Python, FastAPI, Neo4j, BioBERT, Llama-3.3-70B.
+
+### [LENS](https://github.com/vanshajtyagi001/LENS-project)
+A graph neural network, written from scratch in PyTorch, that classifies language-experience groups from fMRI connectivity.
+
+- **How it works:** contrastive pre-training, then encoder fine-tuning on connectivity matrices and demographics.
+- **Result:** **77.22% accuracy** in 10-fold cross-validation on 92 subjects. Presented at the 3rd Global AI Summit 2026, Bennett University.
+- **Stack:** Python, PyTorch, Nilearn.
+
+### [FraudSentinel](https://github.com/vanshajtyagi001/FraudSentinel)
+Three-tier payment-fraud triage (FLAG, ESCALATE, PASS) that never blocks a transaction automatically.
+
+- **How it works:** class-weighted LightGBM, thresholds tuned with cost-weighted precision-recall analysis, SHAP explanations for audit trails.
+- **Result:** **88.7% of fraud captured** on a 118K-transaction held-out set; PR-AUC 0.3172, 9x the random baseline.
+- **Stack:** Python, LightGBM, SHAP, Pandas, scikit-learn.
+
+### [Smart Waste Segregation](https://github.com/vanshajtyagi001/SmartWasteSegregation)
+Full-stack app that classifies waste from a live webcam, built during my JIIT HPC and deep learning internship.
+
+- **How it works:** a custom 3-layer PyTorch CNN trained on a 2,000-image TrashNet subset, served through a Node/Express backend and a React frontend, with scan analytics stored in MongoDB.
+- **Result:** train-validation gap cut from **26% to 9%**; image preprocessing sped up 18.5x with OpenMP across 96 CPU threads.
+- **Stack:** PyTorch, React, Node.js, Express, MongoDB, OpenMP, CUDA.
+
+---
+
+## How I Check My Own Work
 
 <details>
-<summary><b>🔍 How I evaluate my own work (click to open)</b></summary>
+<summary>Open for the failure cases and limits behind the numbers</summary>
 
 <br>
 
-- **Diagnostic Odyssey.** I compared grounded reports against an unconstrained LLM across 4 prompting frameworks and 10 unseen MTSamples cases. The rubric (4.5/5 vs 2.1/5) was scored by our 3-person team, not clinicians, so I treat it as a sanity check next to the automated metrics. Reading the raw outputs showed a failure the averages hid: BioBERT's subword tokens split words like "cirrhosis" into broken graph nodes, and the model then dropped real comorbidities.
-- **Retrieval and temperature.** Sweeping retrieval depth showed that more context hurt: grounding fell from 0.46 at Top-K = 3 to 0.35 at K = 10.
-- **Smart Waste Segregation.** The first CNN overfit and ignored the smaller classes. Class-weighted loss, augmentation and weight decay closed the train-validation gap from 26% to 9%.
+- **Clinical Aegis.** I compared the federated system against an un-grounded LLM and against a single-silo GraphRAG. The single-silo version caught 0% of the cross-silo contraindications, which is the case for the federated design. The benchmark is 50 cases against a 20-rule ontology, so I read the results as proof that the pipeline works end to end, not as a claim about clinical safety.
+- **Diagnostic Odyssey.** The rubric score (4.5/5 vs 2.1/5) was assigned by our three-person team, not clinicians, so I treat it as a sanity check next to the automated metrics. Reading raw outputs exposed a failure the averages hid: BioBERT's subword tokens split words like "cirrhosis" into broken graph nodes, and the model then dropped real comorbidities. Retrieval depth mattered too: grounding fell from 0.46 at Top-K = 3 to 0.35 at K = 10.
 - **LENS.** A 12-sample test split was too noisy to trust, so I moved to 10-fold cross-validation.
-- **Next on my list.** Clean up the BioBERT subword fragments in the graph, and replace token-overlap scoring with an entailment model.
+- **Smart Waste Segregation.** The first CNN overfit and ignored the smaller classes. Class-weighted loss, augmentation and weight decay closed the gap.
+- **Next on my list.** Clean the BioBERT subword fragments out of the Diagnostic Odyssey graph, and replace token-overlap scoring with an entailment model.
 
 </details>
 
-## 🧰 Tools I reach for
+---
+
+## Tools
 
 <p>
   <img src="https://img.shields.io/badge/Python-3776AB?style=flat&logo=python&logoColor=white" />
@@ -66,17 +105,18 @@ class Vanshaj:
 
 Also: LightGBM, SHAP, Pandas, NumPy, BioBERT, Llama-3.3-70B (Groq API), CUDA, OpenMP.
 
-## 🏆 Along the way
+---
 
-- 🥉 **Finalist (Top 3)**, team CodeWiz, coding competition by Knuth Programming Hub, JIIT Noida (Nov 2024)
-- 📝 **Co-authored LENS**, presented at the 3rd Global AI Summit 2026, Bennett University
-- 🧩 **1000+ DSA problems** solved in C++ and Python across LeetCode, GeeksforGeeks and Codeforces
+## Highlights
 
-## 📫 Let's talk
+- Finalist (Top 3), team CodeWiz, coding competition by Knuth Programming Hub, JIIT Noida (Nov 2024)
+- Co-authored LENS, presented at the 3rd Global AI Summit 2026, Bennett University
+- 1000+ DSA problems solved in C++ and Python across LeetCode, GeeksforGeeks and Codeforces
 
-If you're building something where models have to be trustworthy, I'd like to hear about it.
+---
 
-- 💼 [LinkedIn](https://linkedin.com/in/vanshajtyagi001)
-- ✉️ vanshaj.533@gmail.com
+## Contact
 
-<p align="center"><sub>Built with curiosity, edited after reading the failure cases.</sub></p>
+If you are building something where models have to be trustworthy, I would like to hear about it.
+
+[LinkedIn](https://linkedin.com/in/vanshajtyagi001) | vanshaj.533@gmail.com
